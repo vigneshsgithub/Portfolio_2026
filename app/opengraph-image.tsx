@@ -35,7 +35,7 @@ export default async function OG() {
           <div style={{ display: 'flex', marginTop: 40, height: 4, width: 220, backgroundImage: 'linear-gradient(90deg,#FF5A1F,#FFB000,#3DF5C8)' }} />
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" width={464} height={630} style={{ position: 'absolute', right: 40, bottom: 0 }} />
+        <img src={src} alt="" width={519} height={630} style={{ position: 'absolute', right: 40, bottom: 0 }} />
       </div>
     ),
     size,

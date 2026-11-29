@@ -38,13 +38,14 @@ const figureLayout: Layout = (w, h, aspect) => {
     const fw = fh * aspect;
     return { x: w * 0.6 - fw / 2, y: h - fh + h * 0.02, w: fw, h: fh };
   }
-  let fh = h * 0.62;
+  let fh = h * 0.6;
   let fw = fh * aspect;
-  if (fw > w * 1.05) {
-    fw = w * 1.05;
+  if (fw > w * 0.96) {
+    fw = w * 0.96;
     fh = fw / aspect;
   }
-  return { x: (w - fw) / 2 + w * 0.04, y: h * 0.08, w: fw, h: fh };
+  // Bottom of the figure tucks just under the title, like the desktop poster layout.
+  return { x: (w - fw) / 2, y: Math.max(h * 0.08, h * 0.66 - fh), w: fw, h: fh };
 };
 
 export default function Hero() {
@@ -156,7 +157,7 @@ export default function Hero() {
         {mode === 'ascii' && <AsciiPortrait layout={figureLayout} active={inView && visible} reveal={reveal} />}
         {mode === 'static' && (
           <div className="pointer-events-none absolute inset-x-0 top-[8%] mx-auto h-[62%] md:inset-x-auto md:bottom-0 md:left-[60%] md:top-auto md:h-[95%] md:-translate-x-1/2">
-            <Image src="/vicky.png" alt="Portrait of Vignesh S" width={536} height={727} priority className="h-full w-auto object-contain" />
+            <Image src="/vicky.png" alt="Portrait of Vignesh S" width={1000} height={1214} priority className="h-full w-auto object-contain" />
           </div>
         )}
 
