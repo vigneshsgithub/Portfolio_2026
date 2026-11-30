@@ -22,7 +22,13 @@ const config: Config = {
         serif: ['var(--font-serif)', 'Georgia', 'serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
-      screens: { xs: '400px', '3xl': '1920px' },
+      screens: {
+        xs: '400px',
+        '3xl': '1920px',
+        // Layout by screen *shape*: side-by-side hero only on landscape screens ≥ 768px.
+        wide: { raw: '(min-width: 768px) and (min-aspect-ratio: 21/20)' },
+        tall: { raw: '(max-width: 767px), (max-aspect-ratio: 21/20)' },
+      },
       boxShadow: {
         neon: '0 0 0 1px rgba(255,90,31,.35), 0 0 24px -4px rgba(255,90,31,.45)',
         amber: '0 0 0 1px rgba(255,176,0,.4), 0 0 28px -6px rgba(255,176,0,.6)',

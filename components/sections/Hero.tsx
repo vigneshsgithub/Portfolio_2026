@@ -33,7 +33,7 @@ const SCRAMBLE = '!<>-_\\/[]{}—=+*^?#01@%&';
 
 /** Where the figure sits: centre-right & bottom-anchored on wide screens, top-centre on tall ones. */
 const figureLayout: Layout = (w, h, aspect) => {
-  if (w / h > 1.05) {
+  if (w / h > 1.05 && w >= 768) {
     const fh = h * 0.95;
     const fw = fh * aspect;
     return { x: w * 0.6 - fw / 2, y: h - fh + h * 0.02, w: fw, h: fh };
@@ -146,7 +146,7 @@ export default function Hero() {
         <div
           data-hero-glow
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_45%_55%_at_60%_45%,rgba(255,90,31,0.22),transparent_70%),radial-gradient(ellipse_30%_35%_at_62%_30%,rgba(255,176,0,0.12),transparent_70%)] max-md:bg-[radial-gradient(ellipse_70%_45%_at_50%_32%,rgba(255,90,31,0.24),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_45%_55%_at_60%_45%,rgba(255,90,31,0.22),transparent_70%),radial-gradient(ellipse_30%_35%_at_62%_30%,rgba(255,176,0,0.12),transparent_70%)] tall:bg-[radial-gradient(ellipse_70%_45%_at_50%_32%,rgba(255,90,31,0.24),transparent_70%)]"
         />
         {/* Vertical side rail */}
         <p aria-hidden className="absolute left-3 top-1/2 hidden -translate-y-1/2 -rotate-180 font-mono text-[10px] uppercase tracking-[0.5em] text-ink-dim [writing-mode:vertical-rl] lg:block">
@@ -156,7 +156,7 @@ export default function Hero() {
         {/* The portrait */}
         {mode === 'ascii' && <AsciiPortrait layout={figureLayout} active={inView && visible} reveal={reveal} />}
         {mode === 'static' && (
-          <div className="pointer-events-none absolute inset-x-0 top-[8%] mx-auto h-[62%] md:inset-x-auto md:bottom-0 md:left-[60%] md:top-auto md:h-[95%] md:-translate-x-1/2">
+          <div className="pointer-events-none absolute inset-x-0 top-[8%] mx-auto h-[62%] wide:inset-x-auto wide:bottom-0 wide:left-[60%] wide:top-auto wide:h-[95%] wide:-translate-x-1/2">
             <Image src="/vicky.png" alt="Portrait of Vignesh S" width={1000} height={1214} priority className="h-full w-auto object-contain" />
           </div>
         )}
@@ -175,7 +175,7 @@ export default function Hero() {
           </div>
 
           {/* Left column (desktop) */}
-          <div className="container-x pointer-events-none absolute inset-x-0 top-[26%] hidden md:block">
+          <div className="container-x pointer-events-none absolute inset-x-0 top-[26%] hidden wide:block">
             <motion.div
               initial={false}
               animate={textReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
@@ -196,7 +196,7 @@ export default function Hero() {
             initial={false}
             animate={textReady && mode === 'ascii' ? { opacity: 1 } : { opacity: 0 }}
             transition={{ delay: 0.6 }}
-            className="absolute right-6 top-1/2 hidden -translate-y-1/2 flex-col items-end gap-3 lg:right-10 md:flex"
+            className="absolute right-6 top-1/2 hidden -translate-y-1/2 flex-col items-end gap-3 lg:right-10 wide:flex"
           >
             <p className="text-right font-mono text-[10px] uppercase leading-relaxed tracking-[0.25em] text-ink-dim">
               hover → see through
@@ -209,7 +209,7 @@ export default function Hero() {
           {/* Title block */}
           <div className="container-x absolute inset-x-0 bottom-0 pb-6 sm:pb-8">
             <div className="relative">
-              <h1 className="relative font-display text-[19.5vw] font-extrabold leading-[0.78] tracking-[-0.055em] text-paper md:text-[15.5vw] 3xl:text-[15vw]">
+              <h1 className="relative font-display text-[17vw] font-extrabold leading-[0.78] tracking-[-0.055em] text-paper wide:text-[15.5vw] 3xl:text-[15vw]">
                 <span className="sr-only">
                   {profile.name} — {profile.tagline}
                 </span>
@@ -223,7 +223,7 @@ export default function Hero() {
               initial={false}
               animate={textReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.7, delay: 0.3 }}
-              className="mt-5 md:hidden"
+              className="mt-5 wide:hidden"
             >
               <RoleRotator ready={textReady} />
               <CtaRow go={go} compact />

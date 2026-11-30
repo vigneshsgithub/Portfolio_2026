@@ -146,7 +146,7 @@ export default function BeeHub() {
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add(
-      { desktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)', mobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)' },
+      { desktop: '(min-width: 768px) and (min-aspect-ratio: 21/20) and (prefers-reduced-motion: no-preference)', mobile: '(prefers-reduced-motion: no-preference) and ((max-width: 767px) or (max-aspect-ratio: 21/20))' },
       (c) => {
         const { desktop } = c.conditions as { desktop: boolean; mobile: boolean };
         if (desktop) {
@@ -195,10 +195,10 @@ export default function BeeHub() {
   }, []);
 
   return (
-    <section id="beehub" ref={root} aria-labelledby="beehub-title" className="relative overflow-hidden md:h-[100svh]">
-      <div ref={track} className="flex flex-col md:h-full md:w-max md:flex-row md:items-center">
+    <section id="beehub" ref={root} aria-labelledby="beehub-title" className="relative overflow-hidden wide:h-[100svh]">
+      <div ref={track} className="flex flex-col wide:h-full wide:w-max wide:flex-row wide:items-center">
         {/* Intro panel */}
-        <div className="flex w-full shrink-0 flex-col justify-center px-5 py-24 sm:px-8 md:h-full md:w-[52vw] md:px-12 md:py-0 lg:pl-[max(3rem,calc((100vw-1400px)/2+3rem))]">
+        <div className="flex w-full shrink-0 flex-col justify-center px-5 py-24 sm:px-8 wide:h-full wide:w-[52vw] wide:px-12 wide:py-0 lg:pl-[max(3rem,calc((100vw-1400px)/2+3rem))]">
           <p className="eyebrow mb-4 flex items-center gap-3">
             <span className="text-ink-dim">Ch.03</span>
             <span className="h-px w-8 bg-ember/60" aria-hidden />
@@ -218,7 +218,7 @@ export default function BeeHub() {
               </li>
             ))}
           </ul>
-          <p className="mt-10 hidden items-center gap-3 font-mono text-xs uppercase tracking-widest text-ink-dim md:flex" aria-hidden>
+          <p className="mt-10 hidden items-center gap-3 font-mono text-xs uppercase tracking-widest text-ink-dim wide:flex" aria-hidden>
             Scroll <span className="h-px w-12 bg-ink-dim" /> modules
           </p>
         </div>
@@ -228,9 +228,9 @@ export default function BeeHub() {
           <article
             key={m.name}
             aria-label={`BeeHub module: ${m.name}`}
-            className="flex w-full shrink-0 flex-col items-center justify-center gap-8 px-5 pb-20 sm:px-8 md:h-full md:w-[62vw] md:flex-row md:gap-10 md:px-10 md:pb-0 lg:w-[52vw]"
+            className="flex w-full shrink-0 flex-col items-center justify-center gap-8 px-5 pb-20 sm:px-8 wide:h-full wide:w-[62vw] wide:flex-row wide:gap-10 wide:px-10 wide:pb-0 lg:w-[52vw]"
           >
-            <div className="w-full max-w-sm md:w-[42%]">
+            <div className="w-full max-w-sm wide:w-[42%]">
               <p className="font-mono text-xs uppercase tracking-widest text-ember">
                 {m.code} <span className="text-ink-dim">/ 0{beehub.modules.length}</span>
               </p>
@@ -240,7 +240,7 @@ export default function BeeHub() {
                 <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden /> {m.pillar}
               </p>
             </div>
-            <div className="w-full max-w-md [perspective:1200px] md:w-[58%]" aria-hidden>
+            <div className="w-full max-w-md [perspective:1200px] wide:w-[58%]" aria-hidden>
               <div data-mock className="glass neon-border relative rounded-2xl p-5 [transform-style:preserve-3d] will-change-transform">
                 <div className="mb-4 flex items-center gap-2 border-b border-white/5 pb-3">
                   <span className="h-2 w-2 rounded-full bg-mint/70" />
@@ -255,12 +255,12 @@ export default function BeeHub() {
                 <div className="pointer-events-none absolute -bottom-10 left-1/2 h-10 w-3/4 -translate-x-1/2 rounded-full bg-ember/20 blur-2xl" />
               </div>
             </div>
-            {i === beehub.modules.length - 1 && <div className="hidden w-[8vw] md:block" />}
+            {i === beehub.modules.length - 1 && <div className="hidden w-[8vw] wide:block" />}
           </article>
         ))}
       </div>
       {/* Pinned progress */}
-      <div aria-hidden className="absolute bottom-8 left-1/2 hidden h-px w-48 -translate-x-1/2 bg-white/10 md:block">
+      <div aria-hidden className="absolute bottom-8 left-1/2 hidden h-px w-48 -translate-x-1/2 bg-white/10 wide:block">
         <div data-progress className="h-full origin-left scale-x-0 bg-ember shadow-neon" />
       </div>
     </section>
