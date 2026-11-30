@@ -1,5 +1,7 @@
 # Vignesh S — Portfolio
 
+Live at https://portfolio-2026-mu-dusky.vercel.app · Newer version ("Liquid", WebGL fluid): https://my-portfolio-liquid.vercel.app · [repo](https://github.com/vigneshsgithub/Portfolio_2026_Liquid)
+
 A warm, cinematic, editorial portfolio ("Still Loading" theme). The hero is a live **ASCII-art portrait**, rendered by a custom WebGL shader from a cut-out photo.
 
 **Stack:** Next.js 14 (App Router), TypeScript, Tailwind CSS, raw WebGL + GLSL (hero), React Three Fiber + drei (section scenes), GSAP + ScrollTrigger, Lenis, Framer Motion.

@@ -48,7 +48,7 @@ export const profile = {
   whatsapp: 'https://wa.me/919360792298',
   linkedin: 'https://www.linkedin.com/in/vignesh-s-2b137825a/',
   linkedinDisplay: 'linkedin.com/in/vignesh-s',
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://vignesh-s.vercel.app',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://portfolio-2026-mu-dusky.vercel.app',
   roles: ['Frontend Developer', 'React & Next.js Engineer', 'AI-Native Builder', 'Delivery Lead'],
   languages: ['English', 'Tamil'],
   interests: ['Coding challenges', 'Chess', 'Badminton', 'Fitness'],
@@ -189,6 +189,15 @@ export const projects: Project[] = [
     href: 'https://checkmate-arena-o5yz.onrender.com/',
     cover: '/projects/checkmate-cover.svg',
     featured: true,
+  },
+  {
+    slug: 'portfolio-v2',
+    name: 'Portfolio v2 — Liquid',
+    description:
+      'The second version of this portfolio: a real-time WebGL2 fluid simulation with my portrait refracting inside it, kinetic variable-font type, a physics tech-stack playground, a ⌘K command menu and light/dark themes. Built with AI coding agents.',
+    stack: ['Next.js', 'WebGL2 fluid', 'matter-js'],
+    href: 'https://my-portfolio-liquid.vercel.app',
+    cover: '/projects/portfolio-v2.jpg',
   },
   {
     slug: 'ecommerce',
